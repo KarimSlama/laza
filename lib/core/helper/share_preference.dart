@@ -69,13 +69,12 @@ class SharedPreference {
   /// Save The [Key] and the [Value] in Flutter Secure Storage
   static setSecureString(key, value) async {
     const flutterSecureStorage = FlutterSecureStorage();
-    debugPrint('SharedPrefHelper : saveSecureString with key : $key');
     await flutterSecureStorage.write(key: key, value: value);
   }
 
-  static getSecureString(key) async {
+  static Future<String?> getSecureString(String key) async {
     const flutterSecureStorage = FlutterSecureStorage();
-    debugPrint('SharedPrefHelper : saveSecureString with key : $key');
-    await flutterSecureStorage.read(key: key);
+    final value = await flutterSecureStorage.read(key: key); 
+    return value;
   }
 }

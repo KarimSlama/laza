@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:laza/core/constants/constants.dart';
+import 'package:laza/core/helper/share_preference.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class DioFactory {
@@ -24,8 +26,7 @@ class DioFactory {
   static void addDioHeaders() {
     dio?.options.headers = {
       'Accept': 'application/json',
-      'Authorization':
-          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZmFmMDdhYi0yOGY1LTQ5YmItNTM5Mi0wOGRlMDQ4NTRkODkiLCJqdGkiOiIwODFiYTQ5Zi01NzEwLTQ2ZWMtYmJjMy1iNzkxZDM3N2E5M2MiLCJlbWFpbCI6ImtyaW1zbGFtYTQxMkBnbWFpbC5jb20iLCJuYW1lIjoiS2FyaW0gU2xhbWEiLCJyb2xlcyI6IiIsInBpY3R1cmUiOiIiLCJleHAiOjE3NTk5OTMxMzksImlzcyI6ImVzaG9wLm5ldCIsImF1ZCI6ImVzaG9wLm5ldCJ9.5fl1patC6Nk93AhyhPwwVWy3z2e2Mbo6D8WqqrciF0I'
+      'Authorization': 'Bearer ${SharedPreference.getString(Constants.userKey)}'
     };
   }
 

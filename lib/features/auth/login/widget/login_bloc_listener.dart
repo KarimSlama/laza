@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:laza/core/common/widgets/popups/loaders.dart';
 import 'package:laza/core/helper/extensions.dart';
-import 'package:laza/core/helper/share_preference.dart';
 import 'package:laza/core/routing/routes.dart';
 import 'package:laza/gen/assets.gen.dart';
 
 import '../../../../core/common/widgets/popups/full_screen_loader.dart';
-import '../../../../core/constants/constants.dart';
 import '../controller/login_cubit.dart';
 import '../controller/login_state.dart';
 
@@ -33,9 +31,8 @@ class LoginBlocListener extends StatelessWidget {
                 context: context,
                 title: 'Congratulations🎉',
                 message: 'you logged in successfuly!');
-            SharedPreference.setSecureString(
-                Constants.userKey, state.response.accessToken);
-            context.pushNamedAndRemoveUntil(Routes.verifyCodeScreen,
+
+            context.pushNamedAndRemoveUntil(Routes.navigationMenu,
                 predicate: (route) => true);
             break;
           case Error():
