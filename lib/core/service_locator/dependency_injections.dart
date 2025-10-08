@@ -1,0 +1,42 @@
+import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
+import 'package:laza/core/networking/dio_factory.dart';
+import 'package:laza/features/auth/login/data/repository/login_repository.dart';
+import 'package:laza/features/auth/sign_up/controller/register_cubit.dart';
+import 'package:laza/features/auth/sign_up/data/network/register_service.dart';
+import 'package:laza/features/auth/sign_up/data/repository/register_repository.dart';
+import 'package:laza/features/auth/verify_code/controller/cubit/verify_email_cubit.dart';
+import 'package:laza/features/auth/verify_code/data/network/verify_email_service.dart';
+import 'package:laza/features/auth/verify_code/data/repository/verify_email_repository.dart';
+
+import '../../features/auth/login/controller/login_cubit.dart';
+import '../../features/auth/login/data/network/login_service.dart';
+
+final getIt = GetIt.instance;
+
+Future<void> setUpGetIt() async {
+  Dio dio = DioFactory.getDio();
+
+  /// REGISTER SERVICE
+  getIt.registerLazySingleton<RegisterService>(() => RegisterService(dio));
+
+  getIt.registerLazySingleton<LoginService>(() => LoginService(dio));
+
+  getIt
+      .registerLazySingleton<VerifyEmailService>(() => VerifyEmailService(dio));
+
+  /// REGISTER REPOSITORY
+  getIt.registerLazySingleton<RegisterRepository>(
+      () => RegisterRepository(getIt()));
+
+  getIt.registerLazySingleton<VerifyEmailRepository>(
+      () => VerifyEmailRepository(getIt()));
+
+  getIt.registerLazySingleton<LoginRepository>(() => LoginRepository(getIt()));
+
+  /// REGISTER CUBIT
+  getIt.registerFactory<RegisterCubit>(() => RegisterCubit(getIt()));
+
+  getIt.registerFactory<VerifyEmailCubit>(() => VerifyEmailCubit(getIt()));
+  getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt()));
+}
