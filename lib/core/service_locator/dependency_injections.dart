@@ -8,6 +8,10 @@ import 'package:laza/features/auth/sign_up/data/repository/register_repository.d
 import 'package:laza/features/auth/verify_code/controller/cubit/verify_email_cubit.dart';
 import 'package:laza/features/auth/verify_code/data/network/verify_email_service.dart';
 import 'package:laza/features/auth/verify_code/data/repository/verify_email_repository.dart';
+import 'package:laza/features/home/controller/cubit/home_cubit.dart';
+import 'package:laza/features/home/data/network/home_service.dart';
+import 'package:laza/features/home/data/repository/category_repository.dart';
+import 'package:laza/features/home/data/repository/products_repository.dart';
 
 import '../../features/auth/login/controller/login_cubit.dart';
 import '../../features/auth/login/data/network/login_service.dart';
@@ -17,7 +21,7 @@ final getIt = GetIt.instance;
 Future<void> setUpGetIt() async {
   Dio dio = DioFactory.getDio();
 
-  /// REGISTER SERVICE
+  /// SERVICE
   getIt.registerLazySingleton<RegisterService>(() => RegisterService(dio));
 
   getIt.registerLazySingleton<LoginService>(() => LoginService(dio));
@@ -25,7 +29,9 @@ Future<void> setUpGetIt() async {
   getIt
       .registerLazySingleton<VerifyEmailService>(() => VerifyEmailService(dio));
 
-  /// REGISTER REPOSITORY
+  getIt.registerLazySingleton<HomeService>(() => HomeService(dio));
+
+  /// REPOSITORY
   getIt.registerLazySingleton<RegisterRepository>(
       () => RegisterRepository(getIt()));
 
@@ -34,9 +40,16 @@ Future<void> setUpGetIt() async {
 
   getIt.registerLazySingleton<LoginRepository>(() => LoginRepository(getIt()));
 
-  /// REGISTER CUBIT
+  getIt.registerLazySingleton<CategoryRepository>(
+      () => CategoryRepository(getIt()));
+  getIt.registerLazySingleton<ProductsRepository>(
+      () => ProductsRepository(getIt()));
+
+  /// CUBIT
   getIt.registerFactory<RegisterCubit>(() => RegisterCubit(getIt()));
 
   getIt.registerFactory<VerifyEmailCubit>(() => VerifyEmailCubit(getIt()));
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt()));
+
+  getIt.registerFactory<HomeCubit>(() => HomeCubit(getIt(), getIt()));
 }

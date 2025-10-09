@@ -36,11 +36,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/google.svg
   String get google => 'assets/icons/google.svg';
 
+  /// File path: assets/icons/menu.svg
+  String get menu => 'assets/icons/menu.svg';
+
   /// File path: assets/icons/twitter.svg
   String get twitter => 'assets/icons/twitter.svg';
 
   /// List of all assets
-  List<String> get values => [facebook, google, twitter];
+  List<String> get values => [facebook, google, menu, twitter];
 }
 
 class $AssetsImagesGen {

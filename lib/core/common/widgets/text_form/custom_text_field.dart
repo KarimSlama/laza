@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../constants/app_colors.dart';
+import '../../../helper/helper_functions.dart';
+
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String? label;
@@ -18,7 +21,8 @@ class CustomTextField extends StatelessWidget {
   final TextAlign textAlign;
   final List<TextInputFormatter>? inputFormatters;
   final Iterable<String>? autofillHints;
-  final bool isSuffixExist;
+  final bool isSuffixExist, isBorderEnabled;
+  final Widget? prefixIcon;
 
   const CustomTextField({
     super.key,
@@ -39,6 +43,8 @@ class CustomTextField extends StatelessWidget {
     this.autofillHints,
     this.fillColor,
     this.isSuffixExist = false,
+    this.prefixIcon,
+    this.isBorderEnabled = true,
   });
 
   @override
@@ -74,7 +80,10 @@ class CustomTextField extends StatelessWidget {
                   color: Colors.grey[400],
                   fontWeight: FontWeight.normal,
                 ),
-            fillColor: fillColor ?? Colors.grey[100],
+            fillColor: fillColor ??
+                (AppHelperFunctions.isDark(context)
+                    ? AppColors.black
+                    : Colors.grey[100]),
             filled: true,
             contentPadding:
                 EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -88,10 +97,12 @@ class CustomTextField extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: BorderSide(
-                color: Theme.of(context).primaryColor,
-                width: 2.w,
-              ),
+              borderSide: isBorderEnabled
+                  ? BorderSide(
+                      color: Theme.of(context).primaryColor,
+                      width: 2.w,
+                    )
+                  : BorderSide.none,
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
@@ -101,6 +112,7 @@ class CustomTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide(color: Colors.red, width: 2.w),
             ),
+            prefixIcon: prefixIcon,
             suffixIcon: isSuffixExist
                 ? Row(
                     mainAxisSize: MainAxisSize.min,

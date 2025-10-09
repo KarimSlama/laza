@@ -18,6 +18,7 @@ class LoginCubit extends Cubit<LoginState> {
       success: (response) {
         SharedPreference.setSecureString(
             Constants.userKey, response.accessToken);
+        SharedPreference.getSecureString(Constants.userKey);
         emit(Success(response));
       },
       failure: (errorHandler) =>
