@@ -129,7 +129,7 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
       ),
       bottomNavigationBar: MainElevatedButton(
         text: 'Confirm Code',
-        onPresed: () {
+        onPressed: () {
           if (verifyCodeFormKey.currentState!.validate()) {
             final String fullCode =
                 codeControllers.map((controller) => controller.text).join();

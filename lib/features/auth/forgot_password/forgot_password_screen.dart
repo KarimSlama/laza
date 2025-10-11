@@ -42,7 +42,7 @@ class ForgotPasswordScreen extends StatelessWidget {
       ),
       bottomNavigationBar: MainElevatedButton(
         text: 'Confirm Email',
-        onPresed: () {
+        onPressed: () {
           if (formKey.currentState!.validate()) {}
         },
       ),
