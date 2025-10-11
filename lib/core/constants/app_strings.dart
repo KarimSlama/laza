@@ -31,4 +31,18 @@ class AppStrings {
       'By connecting your account confirm that you agree with our ';
   static const String termsAction = 'Term and Condition';
   static const String login = 'Login';
+
+  // HomeScreen
+  static const String hello = 'Hello';
+  static const String welcomeToLaza = 'Welcome to Laza.';
+  static const String searchHint = 'Search';
+  static const String chooseBrand = 'Choose Brand';
+  static const String newArrival = 'New Arrival';
+  static const String seeAll = 'See all';
+
+  // BottomNavigationBar
+  static const String home = 'Home';
+  static const String wishlist = 'Wishlist';
+  static const String cart = 'Cart';
+  static const String wallet = 'Wallet';
 }

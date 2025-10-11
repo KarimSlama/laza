@@ -23,10 +23,15 @@ class DioFactory {
     }
   }
 
-  static void addDioHeaders() {
+  static void addDioHeaders() async {
+    final token = await SharedPreference.getSecureString(Constants.userKey);
     dio?.options.headers = {
-      'Accept': 'application/json',
-      'Authorization': 'Bearer ${SharedPreference.getString(Constants.userKey)}'
+      'Cookie': 'access_token=$token',
+      'Host': 'accessories-eshop.runasp.net',
+      'User-Agent': 'PostmanRuntime/7.43.0',
+      'Accept': '*/*',
+      'Accept-Encoding': 'gzip, deflate, br',
+      'Connection': 'keep-alive',
     };
   }
 

@@ -30,17 +30,26 @@ class $AssetsAnimationsGen {
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/address.svg
+  String get address => 'assets/icons/address.svg';
+
+  /// File path: assets/icons/check.svg
+  String get check => 'assets/icons/check.svg';
+
   /// File path: assets/icons/facebook.svg
   String get facebook => 'assets/icons/facebook.svg';
 
   /// File path: assets/icons/google.svg
   String get google => 'assets/icons/google.svg';
 
+  /// File path: assets/icons/menu.svg
+  String get menu => 'assets/icons/menu.svg';
+
   /// File path: assets/icons/twitter.svg
   String get twitter => 'assets/icons/twitter.svg';
 
   /// List of all assets
-  List<String> get values => [facebook, google, twitter];
+  List<String> get values => [address, check, facebook, google, menu, twitter];
 }
 
 class $AssetsImagesGen {

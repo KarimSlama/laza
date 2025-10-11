@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:laza/core/theme/app_text_theme.dart';
 
 import '../constants/app_colors.dart';
 
@@ -41,41 +42,10 @@ ThemeData themeDark = ThemeData(
   iconTheme: IconThemeData(
     color: AppColors.white,
   ),
-  textTheme: TextTheme(
-    bodyLarge: GoogleFonts.manrope(
-      color: AppColors.white,
-      fontSize: 16.sp,
-      fontWeight: FontWeight.w500,
-    ),
-    bodyMedium: GoogleFonts.manrope(
-      color: AppColors.white,
-      fontSize: 14.sp,
-      fontWeight: FontWeight.w500,
-    ),
-    bodySmall: GoogleFonts.manrope(
-      color: AppColors.grey,
-      fontSize: 12.sp,
-      fontWeight: FontWeight.w400,
-    ),
-    titleLarge: GoogleFonts.manrope(
-      color: AppColors.white,
-      fontSize: 22.sp,
-      fontWeight: FontWeight.w700,
-    ),
-    titleMedium: GoogleFonts.manrope(
-      color: AppColors.white,
-      fontSize: 18.sp,
-      fontWeight: FontWeight.w600,
-    ),
-    titleSmall: GoogleFonts.manrope(
-      color: AppColors.white,
-      fontSize: 16.sp,
-      fontWeight: FontWeight.w600,
-    ),
-  ),
-  
+  textTheme: AppTextTheme.darkTextTheme,
+
   primaryColor: AppColors.primary,
-  
+
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColors.primary,
@@ -91,7 +61,7 @@ ThemeData themeDark = ThemeData(
       padding: EdgeInsets.symmetric(horizontal: 24.r, vertical: 14.r),
     ),
   ),
-  
+
   outlinedButtonTheme: OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       foregroundColor: AppColors.primary,
@@ -106,7 +76,7 @@ ThemeData themeDark = ThemeData(
       padding: EdgeInsets.symmetric(horizontal: 24.r, vertical: 14.r),
     ),
   ),
-  
+
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(
       foregroundColor: AppColors.primary,
@@ -116,7 +86,7 @@ ThemeData themeDark = ThemeData(
       ),
     ),
   ),
-  
+
   // Input Fields
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
@@ -151,7 +121,7 @@ ThemeData themeDark = ThemeData(
       fontSize: 14.sp,
     ),
   ),
-  
+
   // Card Theme
   cardTheme: CardTheme(
     color: Color(0xff2A2C2E),
@@ -161,13 +131,13 @@ ThemeData themeDark = ThemeData(
       borderRadius: BorderRadius.circular(12.r),
     ),
   ),
-  
+
   // Divider
   dividerTheme: DividerThemeData(
     color: AppColors.grey.withValues(alpha: .2),
     thickness: 1.w,
   ),
-  
+
   // Bottom Navigation Bar
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     backgroundColor: AppColors.black,
