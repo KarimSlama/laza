@@ -8,7 +8,7 @@ class MainElevatedButton extends StatelessWidget {
   final String? image;
   final String text;
   final Color? color;
-  final VoidCallback onPresed;
+  final VoidCallback onPressed;
   final bool isOffstage;
   final EdgeInsetsDirectional? padding;
   final double radius;
@@ -20,14 +20,14 @@ class MainElevatedButton extends StatelessWidget {
     this.padding = const EdgeInsetsDirectional.all(22),
     this.isOffstage = false,
     this.color = AppColors.primary,
-    required this.onPresed,
+    required this.onPressed,
     this.radius = 12,
   });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: onPresed,
+      onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: color,
         padding: padding,

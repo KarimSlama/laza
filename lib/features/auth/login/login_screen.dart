@@ -140,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       bottomNavigationBar: MainElevatedButton(
         text: AppStrings.login,
-        onPresed: () {
+        onPressed: () {
           if (_formKey.currentState!.validate()) {
             context
                 .read<LoginCubit>()

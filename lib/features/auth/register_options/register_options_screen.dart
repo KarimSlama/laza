@@ -31,19 +31,19 @@ class RegisterOptionsScreen extends StatelessWidget {
                   image: Assets.icons.facebook,
                   text: AppStrings.facebook,
                   color: AppColors.blue,
-                  onPresed: () {},
+                  onPressed: () {},
                 ),
                 MainElevatedButton(
                   image: Assets.icons.twitter,
                   text: AppStrings.twitter,
                   color: AppColors.lightBlue,
-                  onPresed: () {},
+                  onPressed: () {},
                 ),
                 MainElevatedButton(
                   image: Assets.icons.google,
                   text: AppStrings.google,
                   color: AppColors.red,
-                  onPresed: () {},
+                  onPressed: () {},
                 ),
               ],
             ),
@@ -58,10 +58,9 @@ class RegisterOptionsScreen extends StatelessWidget {
       ),
       bottomNavigationBar: MainElevatedButton(
         text: AppStrings.createAnAccount,
-        onPresed: () => context.pushNamed(Routes.signUpScreen),
+        onPressed: () => context.pushNamed(Routes.signUpScreen),
         padding: EdgeInsetsDirectional.all(22.r),
       ),
     );
   }
 }
-

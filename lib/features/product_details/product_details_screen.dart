@@ -138,7 +138,7 @@ class ProductDetailsScreen extends StatelessWidget {
                           horizontal: 10, vertical: 8),
                       child: MainElevatedButton(
                         text: 'Add To Cart',
-                        onPresed: () {
+                        onPressed: () {
                           context.read<CartCubit>().addToCart(
                                 product.id,
                                 'M',

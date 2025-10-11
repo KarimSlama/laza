@@ -29,7 +29,7 @@ class SignUpScreen extends StatelessWidget {
       ),
       bottomNavigationBar: MainElevatedButton(
         text: AppStrings.signUp,
-        onPresed: () {
+        onPressed: () {
           if (context.read<RegisterCubit>().formKey.currentState!.validate()) {
             context.read<RegisterCubit>().register();
           }
