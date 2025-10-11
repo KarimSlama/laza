@@ -12,9 +12,15 @@ import 'package:laza/features/home/controller/cubit/home_cubit.dart';
 import 'package:laza/features/home/data/network/home_service.dart';
 import 'package:laza/features/home/data/repository/category_repository.dart';
 import 'package:laza/features/home/data/repository/products_repository.dart';
+import 'package:laza/features/cart/controller/cubit/cart_cubit.dart';
+import 'package:laza/features/cart/data/repository/cart_repository.dart';
+import 'package:laza/features/cart/data/network/cart_service.dart';
+import 'package:laza/features/product_details/controller/cubit/review_cubit.dart';
+import 'package:laza/features/product_details/data/repository/review_repository.dart';
 
 import '../../features/auth/login/controller/login_cubit.dart';
 import '../../features/auth/login/data/network/login_service.dart';
+import '../../features/product_details/data/network/review_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -45,6 +51,15 @@ Future<void> setUpGetIt() async {
   getIt.registerLazySingleton<ProductsRepository>(
       () => ProductsRepository(getIt()));
 
+  getIt.registerLazySingleton<CartService>(() => CartService(dio));
+  getIt.registerLazySingleton<ReviewService>(() => ReviewService(dio));
+
+  getIt.registerLazySingleton<CartRepository>(
+      () => CartRepository(getIt()));
+
+  getIt.registerLazySingleton<ReviewRepository>(
+      () => ReviewRepository(getIt()));
+
   /// CUBIT
   getIt.registerFactory<RegisterCubit>(() => RegisterCubit(getIt()));
 
@@ -52,4 +67,8 @@ Future<void> setUpGetIt() async {
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt()));
 
   getIt.registerFactory<HomeCubit>(() => HomeCubit(getIt(), getIt()));
+  
+  getIt.registerSingleton<CartCubit>(CartCubit(getIt()));
+  
+  getIt.registerFactory<ReviewCubit>(() => ReviewCubit(getIt()));
 }

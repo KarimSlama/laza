@@ -8,7 +8,6 @@ import 'package:laza/core/common/widgets/text_form/custom_text_field.dart';
 import 'package:laza/core/common/widgets/texts/section_heading.dart';
 import 'package:laza/core/constants/app_colors.dart';
 import 'package:laza/core/constants/spacing.dart';
-import 'package:laza/core/helper/helper_functions.dart';
 import 'package:laza/core/service_locator/dependency_injections.dart';
 import 'package:laza/features/home/controller/cubit/home_cubit.dart';
 import 'package:laza/gen/assets.gen.dart';

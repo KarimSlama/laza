@@ -9,7 +9,7 @@ import 'laza_app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  setUpGetIt();
+  await setUpGetIt();
   await checkIfUserLoggedIn();
   await ScreenUtil.ensureScreenSize();
 
