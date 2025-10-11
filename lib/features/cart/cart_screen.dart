@@ -86,5 +86,4 @@ class CartScreen extends StatelessWidget {
       ),
     );
   }
-
 }

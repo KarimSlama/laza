@@ -69,10 +69,10 @@ class CartListItems extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
-                     Text(
-                       '${AppStrings.weightInGrams}${item.weightInGrams.toStringAsFixed(1)}',
-                       style: Theme.of(context).textTheme.bodySmall,
-                     ),
+                    Text(
+                      '${AppStrings.weightInGrams}${item.weightInGrams.toStringAsFixed(1)}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       '\$${item.totalPrice.toStringAsFixed(2)}',
@@ -161,8 +161,8 @@ class CartListItems extends StatelessWidget {
               child: Text(
                 AppStrings.cancel,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                       color: Colors.grey,
-                     ),
+                      color: Colors.grey,
+                    ),
               ),
             ),
             TextButton(
@@ -178,8 +178,8 @@ class CartListItems extends StatelessWidget {
               child: Text(
                 AppStrings.remove,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                       color: Colors.red,
-                     ),
+                      color: Colors.red,
+                    ),
               ),
             ),
           ],

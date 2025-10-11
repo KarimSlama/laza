@@ -7,7 +7,7 @@ import 'package:laza/features/cart/controller/cubit/cart_cubit.dart';
 
 class CartErrorState extends StatelessWidget {
   final String errorMessage;
-  
+
   const CartErrorState({
     super.key,
     required this.errorMessage,
