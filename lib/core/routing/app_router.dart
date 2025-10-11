@@ -14,6 +14,7 @@ import '../../features/auth/forgot_password/forgot_password_screen.dart';
 import '../../features/auth/sign_up/controller/register_cubit.dart';
 import '../../features/auth/verify_code/controller/cubit/verify_email_cubit.dart';
 import '../../features/auth/verify_code/verify_code_screen.dart';
+import '../../features/cart/controller/cubit/cart_cubit.dart';
 import '../service_locator/dependency_injections.dart';
 
 class AppRouter {

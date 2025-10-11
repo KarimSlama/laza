@@ -5,7 +5,7 @@ import 'package:laza/features/cart/data/model/cart_response.dart';
 
 class CartListItems extends StatelessWidget {
   final CartResponse cart;
-  
+
   const CartListItems({
     super.key,
     required this.cart,
@@ -14,7 +14,8 @@ class CartListItems extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      children: cart.items.map((item) => _buildCartItem(context, item)).toList(),
+      children:
+          cart.items.map((item) => _buildCartItem(context, item)).toList(),
     );
   }
 
@@ -54,9 +55,9 @@ class CartListItems extends StatelessWidget {
               ),
             ),
           ),
-          
+
           const SizedBox(width: 16),
-          
+
           // Product Details
           Expanded(
             child: Column(
@@ -64,35 +65,24 @@ class CartListItems extends StatelessWidget {
               children: [
                 Text(
                   item.productName,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.titleSmall,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Weight In Grams: ${item.weightInGrams.toStringAsFixed(1)}',
-                  style: const TextStyle(
-                    color: Colors.grey,
-                    fontSize: 12,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 8),
                 Text(
                   '\$${item.totalPrice.toStringAsFixed(2)}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
               ],
             ),
           ),
-          
+
           // Quantity Controls and Remove Button
           Column(
             children: [
@@ -107,7 +97,9 @@ class CartListItems extends StatelessWidget {
                   children: [
                     IconButton(
                       onPressed: () {
-                        context.read<CartCubit>().decrementQuantity(item.productId);
+                        context
+                            .read<CartCubit>()
+                            .decrementQuantity(item.productId);
                       },
                       icon: const Icon(
                         Icons.remove,
@@ -123,16 +115,14 @@ class CartListItems extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         '${item.quantity}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ),
                     IconButton(
                       onPressed: () {
-                        context.read<CartCubit>().incrementQuantity(item.productId);
+                        context
+                            .read<CartCubit>()
+                            .incrementQuantity(item.productId);
                       },
                       icon: const Icon(
                         Icons.add,
@@ -147,9 +137,9 @@ class CartListItems extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               const SizedBox(height: 8),
-              
+
               // Remove Button
               IconButton(
                 onPressed: () {
@@ -178,20 +168,22 @@ class CartListItems extends StatelessWidget {
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: const Color(0xFF2A2A2A),
-          title: const Text(
+          title: Text(
             'Remove Item',
-            style: TextStyle(color: Colors.white),
+            style: Theme.of(context).textTheme.titleSmall,
           ),
           content: Text(
             'Are you sure you want to remove "${item.productName}" from your cart?',
-            style: const TextStyle(color: Colors.grey),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text(
+              child: Text(
                 'Cancel',
-                style: TextStyle(color: Colors.grey),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Colors.grey,
+                ),
               ),
             ),
             TextButton(
@@ -205,9 +197,11 @@ class CartListItems extends StatelessWidget {
                   ),
                 );
               },
-              child: const Text(
+              child: Text(
                 'Remove',
-                style: TextStyle(color: Colors.red),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Colors.red,
+                ),
               ),
             ),
           ],

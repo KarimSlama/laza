@@ -16,13 +16,9 @@ class CartScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: const Color(0xFF1A1A1A),
         elevation: 0,
-        title: const Text(
+        title: Text(
           'Cart',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(context).textTheme.titleMedium,
         ),
         centerTitle: true,
       ),
@@ -49,10 +45,7 @@ class CartScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     'Error: ${state.message}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                    ),
+                    style: Theme.of(context).textTheme.bodyLarge,
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
@@ -85,11 +78,7 @@ class CartScreen extends StatelessWidget {
                     SizedBox(height: 16),
                     Text(
                       'Your cart is empty',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ],
                 ),
@@ -122,14 +111,14 @@ class CartScreen extends StatelessWidget {
         children: [
           // Cart Items
           CartListItems(cart: cart),
-          
+
           const SizedBox(height: 24),
-          
+
           // Delivery Address Section
           _buildDeliveryAddressSection(),
-          
+
           const SizedBox(height: 24),
-          
+
           // Order Info Section
           _buildOrderInfoSection(
             subtotal: subtotal,
@@ -137,12 +126,12 @@ class CartScreen extends StatelessWidget {
             taxCost: double.parse(taxCost),
             totalAmount: totalAmount,
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Checkout Button
           _buildCheckoutButton(context, totalAmount),
-          
+
           const SizedBox(height: 16),
         ],
       ),
@@ -162,13 +151,9 @@ class CartScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Delivery Address',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(context).textTheme.titleSmall,
               ),
               IconButton(
                 onPressed: () {
@@ -194,10 +179,7 @@ class CartScreen extends StatelessWidget {
               const Expanded(
                 child: Text(
                   'Chhatak, Sunamgonj 12/8AB\nEgypt',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
               const Icon(
@@ -227,17 +209,14 @@ class CartScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Order Info',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
+            style: Theme.of(context).textTheme.titleSmall,
           ),
           const SizedBox(height: 16),
           _buildOrderInfoRow('Subtotal', '\$${subtotal.toStringAsFixed(2)}'),
-          _buildOrderInfoRow('Shipping Cost', '\$${shippingCost.toStringAsFixed(2)}'),
+          _buildOrderInfoRow(
+              'Shipping Cost', '\$${shippingCost.toStringAsFixed(2)}'),
           _buildOrderInfoRow('Tax Cost', '\$${taxCost.toStringAsFixed(2)}'),
           const Divider(color: Colors.grey, height: 24),
           _buildOrderInfoRow(
@@ -250,7 +229,8 @@ class CartScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOrderInfoRow(String label, String value, {bool isTotal = false}) {
+  Widget _buildOrderInfoRow(String label, String value,
+      {bool isTotal = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -258,19 +238,15 @@ class CartScreen extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(
-              color: isTotal ? Colors.white : Colors.grey,
-              fontSize: isTotal ? 16 : 14,
-              fontWeight: isTotal ? FontWeight.w600 : FontWeight.normal,
-            ),
+            style: isTotal 
+              ? Theme.of(context).textTheme.titleSmall
+              : Theme.of(context).textTheme.bodyMedium,
           ),
           Text(
             value,
-            style: TextStyle(
-              color: isTotal ? Colors.white : Colors.grey,
-              fontSize: isTotal ? 16 : 14,
-              fontWeight: isTotal ? FontWeight.w600 : FontWeight.normal,
-            ),
+            style: isTotal 
+              ? Theme.of(context).textTheme.titleSmall
+              : Theme.of(context).textTheme.bodyMedium,
           ),
         ],
       ),
@@ -297,12 +273,10 @@ class CartScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
-        child: const Text(
+        child: Text(
           'Checkout',
-          style: TextStyle(
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
             color: Colors.white,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
           ),
         ),
       ),
